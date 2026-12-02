@@ -2,21 +2,17 @@
    Texto: app-protocolos/docs/aviso-cookies-site.md (Escritorio). Nao redigir aqui.
 
    O que este arquivo garante:
-   - Google Analytics, Pixel da Meta e a janela de avaliacoes da Teravy so'
-     carregam depois do clique em "Aceitar". Antes da escolha, nada sai.
-   - "Recusar" guarda a recusa e nao carrega nada.
+   - Google Analytics e Pixel da Meta so' carregam nas paginas com medicao
+     depois do "Aceitar". Antes da escolha ou com "Recusar", ficam desligados.
    - A escolha fica so' no navegador (localStorage), nunca no servidor.
    - Qualquer elemento [data-cc-abrir] (o link "Mudar minha escolha" do
      rodape) reabre o aviso.
-   - Pagina com data-medir="nao" na tag deste script nunca carrega GA nem
-     Pixel e nunca abre o aviso sozinha. Se a escolha guardada for "Aceitar",
-     ela carrega so' as janelas de terceiro ([data-cc-src], o quadro de
-     avaliacoes da Teravy). O link do rodape deixa mudar a escolha, que vale
-     para as outras paginas. (Mudado em 31/10/2026; antes nao carregava nada.)
+   - Pagina com data-medir="nao" nunca carrega GA nem Pixel e nunca abre o
+     aviso sozinha. O rodape deixa mudar a escolha para as outras paginas.
 
    Uso:  <script src="/consentimento.js" defer></script>
          data-tema="preto"  -> paginas da ESTRUTURA (black premium)
-         data-medir="nao"   -> Terapia sob Medida (avaliacoes sim, GA e Pixel nao)
+         data-medir="nao"   -> sem medicao (ex.: Terapia sob Medida)
    Sem dependencia externa. */
 (function () {
   "use strict";
@@ -25,13 +21,9 @@
   var PIXEL_ID = "1267024997190625";
   var CHAVE = "tl-consentimento";
 
-  /* A frase do aviso depende de a pagina medir ou nao (decisao do Thiago, 01/11/2026,
-     D-20 opcao B). Nas paginas que medem, a frase de sempre. Na pagina sem medicao
-     (data-medir="nao", a Terapia sob Medida), a frase cita a Teravy e diz que a
-     escolha vale para o site todo. Texto: Escritorio, auditado
-     (scratchpad/site-vinculos/frase-aviso-terapia.md). Nao redigir aqui. */
+  /* Na pagina sem medicao, o aviso explica o efeito da escolha nas outras paginas. */
   var FRASE_MEDE = "Google e Meta recebem dados da sua visita, medem o site e ajudam nossos anúncios a chegar a quem se interessa. Aceitar nos ajuda a acertar.";
-  var FRASE_SEM_MEDICAO = "Aqui, Aceitar mostra as avaliações da Teravy. Esta página não tem Google nem Meta, mas a escolha vale para o site todo: em outras páginas, eles medem quem aceitou.";
+  var FRASE_SEM_MEDICAO = "Esta página não usa medição do Google nem da Meta. A sua escolha vale para as páginas que medem: nelas, Google e Meta só recebem dados de medição se você aceitar.";
   var POLITICA = "/privacidade/#o-site";
 
   var eu = document.currentScript;
@@ -60,14 +52,10 @@
 
   /* ---------- o que so' carrega com aceite ---------- */
   var carregado = false;
-  function carregarTudo() {
-    if (carregado) return;
+  function carregarMedicao() {
+    if (!medir || carregado) return;
     carregado = true;
 
-    // 31/10/2026: GA e Pixel so' em pagina que mede. Pagina com
-    // data-medir="nao" (Terapia sob Medida) carrega, com o aceite, so' as
-    // janelas de terceiro abaixo (o quadro de avaliacoes), nunca GA nem Pixel.
-    if (medir) {
     // Google Analytics
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
@@ -90,16 +78,6 @@
     }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
     window.fbq("init", PIXEL_ID);
     window.fbq("track", "PageView");
-    }
-
-    // Janelas de terceiro que esperam o aceite: <iframe data-cc-src="...">
-    var quadros = document.querySelectorAll("iframe[data-cc-src]");
-    for (var i = 0; i < quadros.length; i++) {
-      quadros[i].src = quadros[i].getAttribute("data-cc-src");
-      quadros[i].removeAttribute("data-cc-src");
-    }
-    var blocos = document.querySelectorAll("[data-cc-mostrar]");
-    for (var j = 0; j < blocos.length; j++) blocos[j].hidden = false;
   }
 
   // Quem aceitou e depois recusou: apaga os cookies que Google e Meta
@@ -230,7 +208,7 @@
     gravarEscolha(escolha);
     fechar();
     if (escolha === "aceito") {
-      carregarTudo();
+      carregarMedicao();
     } else if (antes === "aceito" || carregado) {
       apagarCookiesDeMedicao();
       if (carregado) location.reload();
@@ -249,7 +227,7 @@
     });
 
     var escolha = lerEscolha();
-    if (escolha === "aceito") carregarTudo();
+    if (escolha === "aceito") carregarMedicao();
     else if (!escolha && medir) abrir(false);
   }
 

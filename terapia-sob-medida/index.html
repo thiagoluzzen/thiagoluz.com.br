@@ -13,8 +13,8 @@
 <meta property="og:locale" content="pt_BR">
 <link rel="stylesheet" href="/estilo.css">
 <link rel="stylesheet" href="/menu.css">
-<!-- SEM GA E SEM PIXEL, de proposito (decisao do Thiago, 19/10/2026, commit 6167773): sem
-     consentimento.js, sem GA, sem Pixel; o rodape leva so' a politica.
+<!-- SEM GA E SEM PIXEL, de proposito. O aviso so' abre pelo rodape e permite
+     mudar a escolha para as paginas com medicao.
      Esta pagina junta a Terapia sob Medida e as sessoes avulsas de hipnoterapia e
      constelacao (pedido do Thiago, 31/10). Textos: Escritorio, auditados
      (textos-site.md v2, secao 4). CTA: botao de agendamento da Consulta Inicial,
@@ -24,9 +24,6 @@
      botao de agendamento (CTA unico) e pelo formulario unico da ROTA (so' como informacao, no FAQ).
      Textos do FAQ: tmp/posicionamento/faq-geral-e-objecoes.md (Q5, Q6, Q7, Q11, Q16, Q19, Q20,
      Q22, O4). -->
-<!-- 31/10/2026: o quadro de avaliacoes entra nesta pagina (decisao do Thiago). O script
-     vai com data-medir="nao": GA e Pixel continuam fora; com o "Aceitar" guardado, so' o
-     quadro da Teravy carrega. -->
 <script src="/consentimento.js" data-medir="nao" defer></script>
 </head>
 <body class="tema-claro">
@@ -104,13 +101,6 @@
         </ul>
       </div>
     </div>
-  </section>
-
-
-  <section class="secao avaliacoes" hidden data-cc-mostrar>
-    <!-- Quadro de avaliacoes da Teravy: o Thiago decidiu (31/10/2026) mante-lo e pô-lo
-         tambem nas paginas de oferta. So' carrega depois do "Aceitar" (/consentimento.js). -->
-    <iframe data-cc-src="https://teravy.com.br/t/thiago-luz/widget/completo" width="100%" height="440" frameborder="0" style="border:none;max-width:440px;display:block" title="Avaliações" loading="lazy"></iframe>
   </section>
 
   <section class="secao">
