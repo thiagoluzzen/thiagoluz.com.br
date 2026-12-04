@@ -44,3 +44,5 @@
 @media (max-width:35rem){.original-panel .quem{grid-template-columns:1fr}.original-panel .quem img{width:min(100%,10rem)}.original-panel td,.original-panel th{padding:.42rem;overflow-wrap:anywhere}.rev2 h1{text-wrap:pretty;overflow-wrap:anywhere}}
 .rota-layout .eyebrow{color:var(--gold);margin:0 0 .8rem;font:.8rem/1.4 system-ui;font-weight:760;letter-spacing:.15em;text-transform:uppercase}
 .rota-layout .lead{color:#edf1f4;font-size:clamp(1.05rem,2vw,1.22rem);max-width:46rem;margin:0 0 1.3rem}
+
+.tema-preto.menu-marinho .menu-topo{--m-fundo:#0C1F3D;--m-acento:#D0B96C}
